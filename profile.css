@@ -1,0 +1,600 @@
+/* ==========================================================================
+   Cowrywise Profile Page Stylesheet (profile.css)
+   ========================================================================== */
+
+/* Global Reset & Box Sizing */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Base Body Styles */
+body {
+    background-color: #f4f7fa;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: #293869;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    /* Responsive body background illustration placement */
+    background-image: url('./image/background image.svg');
+    background-position: right 5% bottom 5%;
+    background-repeat: no-repeat;
+    background-size: 36vw auto; /* Responsively scales with the screen width */
+    transition: background-size 0.3s ease, background-position 0.3s ease;
+}
+
+/* Header Section */
+.logo-header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 30px 40px;
+    z-index: 10;
+}
+
+.brand-logo {
+    height: 32px;
+    width: auto;
+    transition: transform 0.2s ease;
+}
+
+.brand-logo:hover {
+    transform: scale(1.02);
+}
+
+/* Layout Grid Wrapper */
+.profile-layout {
+    flex: 1;
+    display: flex;
+}
+
+.content-row {
+    flex: 1;
+    margin: 0;
+    padding-top: 60px; /* Leave room for floating header logo */
+}
+
+/* Left Form Column */
+.form-column {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2;
+}
+
+.form-card {
+    background: #ffffff;
+    width: 100%;
+    max-width: 580px;
+    padding: 45px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(10, 47, 102, 0.04);
+    border: 1px solid rgba(219, 226, 242, 0.5);
+    margin: 20px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-card:hover {
+    box-shadow: 0 15px 40px rgba(10, 47, 102, 0.06);
+}
+
+.form-title {
+    font-size: 2.25rem;
+    font-weight: 700;
+    color: #0a2f66;
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+}
+
+.form-subtitle {
+    font-size: 0.95rem;
+    color: #6c82a3;
+    margin-bottom: 30px;
+}
+
+.signin-link {
+    color: #0054ff;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+.signin-link:hover {
+    color: #0043cc;
+    text-decoration: underline;
+}
+
+/* Custom Input System */
+.form-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #6c82a3;
+    margin-bottom: 8px;
+}
+
+.input-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.form-control-custom {
+    width: 100%;
+    height: 56px;
+    border-radius: 8px;
+    border: 1px solid #dbe2f2;
+    padding: 0 18px;
+    font-size: 1rem;
+    font-weight: 500;
+    color: #0f2147;
+    background-color: #ffffff;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-control-custom::placeholder {
+    color: #adbacd;
+}
+
+.form-control-custom:focus {
+    outline: none;
+    border-color: #0054ff;
+    box-shadow: 0 0 0 4px rgba(0, 84, 255, 0.1);
+}
+
+/* Inputs with Icons */
+.phone-wrapper .form-control-custom,
+.password-wrapper .form-control-custom {
+    padding-left: 48px;
+}
+
+.username-wrapper .form-control-custom {
+    padding-left: 70px;
+}
+
+.input-icon {
+    position: absolute;
+    left: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #adbacd;
+    font-size: 1.15rem;
+    pointer-events: none;
+}
+
+.username-prefix {
+    position: absolute;
+    left: 44px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #0f2147;
+    font-weight: 600;
+    pointer-events: none;
+}
+
+/* Password Toggle Icon */
+.toggle-password {
+    position: absolute;
+    right: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #adbacd;
+    font-size: 1.15rem;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.toggle-password:hover {
+    color: #0f2147;
+}
+
+/* validation classes */
+.input-wrapper.is-invalid .form-control-custom {
+    border-color: #dc3545;
+}
+.input-wrapper.is-invalid .form-control-custom:focus {
+    box-shadow: 0 0 0 4px rgba(220, 53, 69, 0.1);
+}
+.input-wrapper.is-valid .form-control-custom {
+    border-color: #198754;
+}
+
+.invalid-feedback {
+    display: none;
+    font-size: 0.8rem;
+    color: #dc3545;
+    margin-top: 5px;
+    padding-left: 4px;
+}
+.input-wrapper.is-invalid .invalid-feedback {
+    display: block;
+}
+
+/* Invite Link */
+.invite-link {
+    color: #0054ff;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+.invite-link:hover {
+    color: #0043cc;
+    text-decoration: underline;
+}
+
+/* Halal Switch Toggle Container */
+.halal-container {
+    background-color: #f8fafc;
+    padding: 16px 20px;
+    border-radius: 12px;
+    border: 1px dashed #dbe2f2;
+}
+
+.halal-label {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #0a2f66;
+}
+
+/* Tooltip trigger */
+.tooltip-wrapper {
+    position: relative;
+    display: inline-block;
+}
+
+.tooltip-trigger {
+    color: #adbacd;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: color 0.2s ease;
+}
+
+.tooltip-trigger:hover,
+.tooltip-trigger:focus {
+    color: #0054ff;
+    outline: none;
+}
+
+/* Tooltip Popup box */
+.tooltip-popup {
+    position: absolute;
+    bottom: 130%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 220px;
+    background-color: #0a2f66;
+    color: #ffffff;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 0.75rem;
+    line-height: 1.4;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(10, 47, 102, 0.15);
+    z-index: 100;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s ease, visibility 0.2s ease;
+    pointer-events: none;
+}
+
+.tooltip-popup::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 6px;
+    border-style: solid;
+    border-color: #0a2f66 transparent transparent transparent;
+}
+
+/* Toggle Switch Styles */
+.switch-container {
+    position: relative;
+    display: inline-block;
+    width: 48px;
+    height: 24px;
+}
+
+.switch-container input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.switch-slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #adbacd;
+    transition: 0.3s;
+    border-radius: 34px;
+}
+
+.switch-slider:before {
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 18px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: 0.3s;
+    border-radius: 50%;
+}
+
+.switch-container input:checked + .switch-slider {
+    background-color: #0054ff;
+}
+
+.switch-container input:focus + .switch-slider {
+    box-shadow: 0 0 1px #0054ff;
+}
+
+.switch-container input:checked + .switch-slider:before {
+    transform: translateX(24px);
+}
+
+/* Disclaimer text */
+.terms-disclaimer {
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: #6c82a3;
+    text-align: left;
+}
+
+.terms-link {
+    color: #0054ff;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.terms-link:hover {
+    text-decoration: underline;
+}
+
+/* Primary Button Styling */
+.btn-create-account {
+    width: 100%;
+    height: 56px;
+    background-color: #0054ff;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0, 84, 255, 0.2);
+    transition: background-color 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease;
+}
+
+.btn-create-account:hover {
+    background-color: #0043cc;
+    box-shadow: 0 6px 20px rgba(0, 84, 255, 0.3);
+}
+
+.btn-create-account:active {
+    transform: scale(0.99);
+}
+
+/* Form Footer Details */
+.form-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 35px;
+    padding-top: 20px;
+    border-top: 1px solid #dbe2f2;
+}
+
+.sec-license {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #6c82a3;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.sec-shield {
+    height: 24px;
+    width: auto;
+}
+
+.help-link {
+    color: #0054ff;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+.help-link:hover {
+    color: #0043cc;
+    text-decoration: underline;
+}
+
+/* Right Testimonial & Marketing Column */
+.testimonial-column {
+    padding-left: 60px;
+    padding-right: 40px;
+    z-index: 2;
+}
+
+.marketing-title {
+    font-size: 2.75rem;
+    font-weight: 700;
+    color: #0a2f66;
+    line-height: 1.2;
+    margin-bottom: 25px;
+    max-width: 480px;
+}
+
+/* Testimonial Card Graphic */
+.testimonial-card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 30px;
+    max-width: 450px;
+    box-shadow: 0 10px 25px rgba(10, 47, 102, 0.03);
+    border: 1px solid rgba(219, 226, 242, 0.3);
+    position: relative;
+    margin-bottom: 80px; /* Pushes card away from background vector height */
+}
+
+.testimonial-quote {
+    font-size: 1.05rem;
+    line-height: 1.6;
+    font-weight: 500;
+    color: #293869;
+    margin-bottom: 20px;
+    font-style: italic;
+}
+
+.testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.author-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #0054ff;
+}
+
+.author-name {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #0a2f66;
+}
+
+/* Floating Support Chat FAB */
+.fab-chat {
+    position: fixed;
+    right: 35px;
+    bottom: 30px;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background-color: #0054ff;
+    color: #ffffff;
+    border: none;
+    box-shadow: 0 8px 24px rgba(0, 84, 255, 0.35);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.35rem;
+    cursor: pointer;
+    z-index: 1000;
+    transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.fab-chat:hover {
+    background-color: #0043cc;
+    transform: scale(1.05);
+    box-shadow: 0 10px 28px rgba(0, 84, 255, 0.45);
+}
+
+.fab-chat:active {
+    transform: scale(0.95);
+}
+
+/* Spacer for bottom layout */
+.bottom-spacer {
+    height: 20vh;
+}
+
+/* ==========================================================================
+   Responsive Media Queries
+   ========================================================================== */
+
+/* Large screens and above */
+@media (min-width: 1440px) {
+    .form-card {
+        padding: 55px;
+        max-width: 620px;
+    }
+    .testimonial-column {
+        padding-left: 90px;
+    }
+    .marketing-title {
+        font-size: 3.25rem;
+        max-width: 540px;
+    }
+}
+
+/* Medium-large viewports (Tablet horizontal / Laptop) */
+@media (max-width: 1199px) {
+    .marketing-title {
+        font-size: 2.25rem;
+    }
+    .form-card {
+        padding: 35px;
+    }
+}
+
+/* Tablet viewports (Hide testimonial column and center background) */
+@media (max-width: 991px) {
+    body {
+        background-position: center bottom;
+        background-size: min(70vw, 500px) auto;
+        padding-bottom: 280px; /* Creates clean space for illustration at the page bottom */
+    }
+    
+    .logo-header {
+        padding: 20px;
+        display: flex;
+        justify-content: center;
+    }
+    
+    .content-row {
+        padding-top: 80px;
+    }
+    
+    .form-card {
+        margin: 10px auto;
+        max-width: 520px;
+    }
+}
+
+/* Mobile Portrait viewports */
+@media (max-width: 576px) {
+    body {
+        background-size: min(90vw, 360px) auto;
+        padding-bottom: 240px;
+    }
+    
+    .form-card {
+        padding: 25px 20px;
+        border-radius: 16px;
+        margin: 10px;
+    }
+    
+    .form-title {
+        font-size: 1.75rem;
+    }
+    
+    .form-footer {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+    
+    .fab-chat {
+        right: 20px;
+        bottom: 20px;
+        width: 48px;
+        height: 48px;
+        font-size: 1.15rem;
+    }
+}

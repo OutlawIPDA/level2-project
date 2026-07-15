@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>login</title>
+    <link rel="stylesheet" href="signup.html">
+    <link rel="stylesheet" href="login_style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+<div class="container">
+<div class="image">
+    <img src="./image/cowrywise.png" alt="">
+</div>
+<div class="main d-flex container  row-gap-2">
+    <div class="rightdiv">
+         <h3 class="jump">Jump right in</h3>
+        <h5 class="sign">Sign in to continue</h5><br>
+        <div class="hhy">
+        <div class="new">New user?</div><a class="create" href="signup.html">create account</a></div>
+    </div>
+    <div class="leftdiv  ">
+        <div class="form1">
+          <div class="signin">
+                <div class="google">
+                 <button class="google-btn">
+                    <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google logo">
+                  Sign in with Google
+                 </button>
+                </div>
+                <div class="apple">
+                    <button class="google-btn">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/Apple_logo_black.svg" class="apple-logo">
+                     Sign in with Apple
+                </button>
+                 </div>
+            </div >
+            <div class="separator">or</div>
+            <div class="formo1">
+            <input id="emailIn" class="email" type="text" placeholder="email address">
+            <div class="ancoh">
+                <input id="passwordIn" class="password" type="password" placeholder="password">
+                <a  href="">forgot password?</a>
+                <span id="errorMSG" style="color: rgb(255, 0, 0); font-size: 12px; font-weight: 400; margin-top: 0"> </span>
+             </div>
+             </div><br>
+             <button onclick="btnSignIn()" class="primary-btn">Sign in</button>
+        </div>
+      </div>    
+</div>
+ <div class="panel-footer">
+            <p>
+              Trouble signing in? <a href="#">Chat with us</a>
+            </p>
+     <P class="bottom-links">
+        <a href="#">Privacy</a>
+        <span> | </span>
+        <a href="#">Terms</a>
+    </P>
+    </div>
+  
+ 
+
+    <button class="fab" aria-label="Chat support">◎</button>
+    </div>
+<body>
+    
+</body>
+<script src="login.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</html>
